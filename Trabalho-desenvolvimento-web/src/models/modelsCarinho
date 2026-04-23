@@ -1,0 +1,45 @@
+
+const { DataTypes } = require('sequelize');
+const sequelize = require('../config');
+
+const ItemPedido = sequelize.define('item_pedido', {
+    id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true
+    },
+    pedido_id: {
+        type: DataTypes.UUID,
+        allowNull: false
+    },
+    item_menu_id: {
+        type: DataTypes.UUID,
+        allowNull: false
+    },
+    quantidade: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 1
+    },
+    preco_unitario: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false
+    }
+}, {
+    tableName: 'itens_pedido',
+    timestamps: true,
+    indexes: [
+        {
+            fields: ['pedido_id']
+        },
+        {
+            fields: ['item_menu_id']
+        },
+        {
+            unique: true,
+            fields: ['pedido_id', 'item_menu_id']
+        }
+    ]
+});
+
+module.exports = ItemPedido;
